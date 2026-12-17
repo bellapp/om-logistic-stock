@@ -1,0 +1,107 @@
+[
+  {
+    "id": "soumettre_demande",
+    "titre": "Soumettre une demande de matériel",
+    "roles": ["EMPLOYE", "CHEF_SERVICE"],
+    "motsCles": ["soumettre", "demande", "panier", "commander", "matériel", "motif", "urgence", "créer une demande", "faire une demande"],
+    "contenu": "Pour demander du matériel : 1) ouvrez le menu « Catalogue » et ajoutez les articles au panier (la disponibilité est affichée en temps réel) ; 2) ouvrez « Mon Panier », ajustez les quantités ; 3) saisissez obligatoirement le motif métier et choisissez le niveau d'urgence (Normal, Urgent ou Critique) ; 4) soumettez. La demande passe au statut « En validation » et est envoyée à votre chef de service (N+1)."
+  },
+  {
+    "id": "suivre_demande",
+    "titre": "Suivre, modifier ou annuler une demande",
+    "roles": ["EMPLOYE", "CHEF_SERVICE"],
+    "motsCles": ["suivi", "suivre", "statut", "modifier", "supprimer", "annuler", "où en est", "ma demande", "historique"],
+    "contenu": "Le menu « Suivi des Demandes » affiche l'état de chaque demande. Statuts possibles : EN_VALIDATION (en attente du chef de service), VALIDEE (approuvée, en attente de préparation par la logistique), EN_PREPARATION (en cours de préparation), LIVREE (remise au demandeur) et REFUSEE (rejetée, le motif du refus est consultable). Une demande ne peut être modifiée ou supprimée que tant qu'elle est au statut EN_VALIDATION. Des notifications sont générées automatiquement à chaque validation, refus, préparation et livraison."
+  },
+  {
+    "id": "valider_demande",
+    "titre": "Valider ou refuser une demande (chef de service)",
+    "roles": ["CHEF_SERVICE"],
+    "motsCles": ["valider", "validation", "refuser", "rejeter", "approuver", "file de validation", "ajuster", "annotation", "quantité", "équipe"],
+    "contenu": "Dans « File de validation », le chef de service voit les demandes de ses collaborateurs. Avant de décider il peut ajuster les quantités demandées et ajouter une annotation destinée au magasinier. Il peut ensuite approuver la demande (statut VALIDEE) ou la refuser : le refus exige un motif explicite, enregistré et visible du demandeur. Les menus « Demandes équipe » et « Statistiques équipe » donnent la vue d'ensemble et les exports (PDF, CSV, Excel)."
+  },
+  {
+    "id": "sorties",
+    "titre": "Préparer une sortie de stock et livrer",
+    "roles": ["RESPONSABLE_LOGISTIQUE"],
+    "motsCles": ["sortie", "livraison", "livrer", "préparer", "préparation", "accusé", "signature", "bon de sortie"],
+    "contenu": "Menu « Sorties & Livraisons » : les demandes validées apparaissent à préparer. Le responsable lance la préparation, ajuste si besoin les quantités réellement sorties, puis génère l'accusé de réception (PDF) avec les signatures numériques. La demande passe à EN_PREPARATION puis LIVREE, le stock est décrémenté et un mouvement de sortie est inscrit au journal."
+  },
+  {
+    "id": "receptions",
+    "titre": "Enregistrer une réception fournisseur",
+    "roles": ["RESPONSABLE_LOGISTIQUE"],
+    "motsCles": ["réception", "receptions", "fournisseur", "livraison fournisseur", "reliquat", "bon d'entrée", "partielle", "entrée en stock"],
+    "contenu": "Menu « Réceptions » : créez une nouvelle réception en identifiant la commande et le fournisseur, vérifiez les articles reçus, puis confirmez. Une réception peut être totale ou partielle ; en cas de livraison incomplète un reliquat est créé et suivi. Les statuts de réception sont CONFORME, PARTIELLE et COMPLEMENTAIRE. La confirmation met à jour le stock physique et le PMP, génère un bon d'entrée signé et inscrit un mouvement au journal."
+  },
+  {
+    "id": "catalogue_gestion",
+    "titre": "Gérer le catalogue, les catégories, la TVA et les fournisseurs",
+    "roles": ["RESPONSABLE_LOGISTIQUE"],
+    "motsCles": ["catalogue", "article", "produit", "ajouter", "importer", "excel", "csv", "catégorie", "tva", "fournisseur", "ajustement", "inventaire"],
+    "contenu": "Menu « Catalogue » : créer, modifier ou archiver des articles, importer des articles depuis un fichier Excel/CSV et faire un ajustement rapide de stock. « Catégories » gère l'arborescence des catégories, « Gestion TVA » les taux de TVA et « Référentiel Fournisseurs » les fournisseurs. « Achats (MP/BC) » permet d'émettre et suivre les bons de commande."
+  },
+  {
+    "id": "pmp",
+    "titre": "Prix Moyen Pondéré (PMP)",
+    "roles": ["EMPLOYE", "CHEF_SERVICE", "RESPONSABLE_LOGISTIQUE", "ADMIN_SI"],
+    "motsCles": ["pmp", "prix moyen", "pondéré", "valorisation", "valeur du stock"],
+    "contenu": "SIGR valorise le stock au Prix Moyen Pondéré, recalculé à chaque entrée : nouveau PMP = (stock avant × PMP actuel + quantité reçue × prix d'achat) ÷ (stock avant + quantité reçue). Les sorties sont valorisées au PMP courant et ne le modifient pas. La valeur d'un stock est donc quantité × PMP."
+  },
+  {
+    "id": "alertes",
+    "titre": "Alertes de stock",
+    "roles": ["RESPONSABLE_LOGISTIQUE", "ADMIN_SI"],
+    "motsCles": ["alerte", "seuil", "rupture", "stock faible", "critique", "réapprovisionnement"],
+    "contenu": "Les alertes sont recalculées automatiquement toutes les minutes. Une alerte CRITIQUE correspond à un stock théorique ≤ 0 (rupture) ; une alerte FAIBLE à un stock ≤ au seuil minimum de l'article (champ « quantité minimum »). Le menu « Alertes stock » permet de marquer une alerte comme traitée, de l'ignorer ou de la réactiver."
+  },
+  {
+    "id": "journal",
+    "titre": "Journal des mouvements et intégrité",
+    "roles": ["RESPONSABLE_LOGISTIQUE", "ADMIN_SI"],
+    "motsCles": ["journal", "mouvement", "intégrité", "hachage", "chaîne", "audit", "traçabilité", "immuable"],
+    "contenu": "Chaque entrée, sortie ou ajustement de stock est inscrite au journal des mouvements avec un code unique, l'utilisateur, la date et le PMP. Les mouvements sont chaînés par hachage cryptographique : chaque empreinte dépend de la précédente, donc toute modification a posteriori rompt la chaîne. La vérification d'intégrité recalcule toute la chaîne et signale la première rupture."
+  },
+  {
+    "id": "roles",
+    "titre": "Rôles et droits d'accès (RBAC)",
+    "roles": ["EMPLOYE", "CHEF_SERVICE", "RESPONSABLE_LOGISTIQUE", "ADMIN_SI"],
+    "motsCles": ["rôle", "roles", "droit", "permission", "accès", "profil", "qui peut"],
+    "contenu": "SIGR comporte quatre profils. Employé : catalogue, panier et suivi de ses propres demandes. Chef de service : supervise sa division et valide les demandes de son périmètre. Responsable logistique : stocks, référentiels (catégories, TVA, fournisseurs), achats, réceptions, sorties, journal, statistiques et assistant IA. Administrateur SI : utilisateurs, employés, rôles et structures organisationnelles, support IT. L'authentification passe par LDAP puis un jeton JWT ; chaque requête est contrôlée selon le rôle."
+  },
+  {
+    "id": "support_it",
+    "titre": "Support informatique (tickets)",
+    "roles": ["EMPLOYE", "CHEF_SERVICE", "RESPONSABLE_LOGISTIQUE", "ADMIN_SI"],
+    "motsCles": ["ticket", "support", "incident", "panne", "mot de passe", "problème", "assistance"],
+    "contenu": "Pour signaler un incident, créez un ticket de support en décrivant le problème et en choisissant une catégorie (mot de passe, accès, matériel, logiciel, autre). Le ticket suit les statuts EN_ATTENTE, EN_COURS puis RESOLU ; la réponse de l'équipe technique est visible dans le ticket. L'administrateur SI les traite depuis le menu « Support IT »."
+  },
+  {
+    "id": "admin",
+    "titre": "Administration (utilisateurs, employés, structures)",
+    "roles": ["ADMIN_SI"],
+    "motsCles": ["utilisateur", "employé", "créer un compte", "iam", "structure", "organisation", "direction", "département", "division", "ugp", "agence", "désactiver"],
+    "contenu": "Menu « Utilisateurs & IAM » : créer, activer ou désactiver les comptes et attribuer un rôle. « Gestion Employés » gère les fiches employés (matricule, grade, structure, manager N+1). « Structures » gère la hiérarchie organisationnelle : Direction, Département, Division, UGP et Agence. « Rôles & permissions » présente les droits de chaque profil."
+  },
+  {
+    "id": "statistiques",
+    "titre": "Tableaux de bord et statistiques",
+    "roles": ["EMPLOYE", "CHEF_SERVICE", "RESPONSABLE_LOGISTIQUE", "ADMIN_SI"],
+    "motsCles": ["statistique", "bilan", "tableau de bord", "rapport", "export", "graphique", "consommation"],
+    "contenu": "Employé : historique et indicateurs de sa propre consommation. Chef de service : « Statistiques équipe » (consommation de la division, export PDF/CSV/Excel). Responsable logistique : « Statistiques & Bilan » avec les onglets Statistiques, Bilan annuel, Comptabilité analytique, Articles non mouvementés et Bilan détaillé par produit."
+  },
+  {
+    "id": "profil",
+    "titre": "Profil et notifications",
+    "roles": ["EMPLOYE", "CHEF_SERVICE", "RESPONSABLE_LOGISTIQUE", "ADMIN_SI"],
+    "motsCles": ["profil", "téléphone", "notification", "coordonnées", "mon compte"],
+    "contenu": "Le menu « Profil » affiche vos informations (nom, prénom, rôle, coordonnées) et permet de modifier votre numéro de téléphone. Le menu « Notifications » liste vos alertes (validation, refus, préparation, livraison), que vous pouvez marquer comme lues ou supprimer."
+  },
+  {
+    "id": "definitions_stock",
+    "titre": "Stock physique, réservé et disponible",
+    "roles": ["EMPLOYE", "CHEF_SERVICE", "RESPONSABLE_LOGISTIQUE", "ADMIN_SI"],
+    "motsCles": ["stock", "disponible", "réservé", "reserve", "physique", "théorique", "quantité", "différence", "définition"],
+    "contenu": "Le stock affiché dans le catalogue, les alertes et l'assistant est le stock physique (ou théorique) : la quantité réellement en magasin. Une rupture correspond à un stock ≤ 0, un stock faible à un stock > 0 mais ≤ au seuil minimum de l'article. Le stock réservé est la quantité accordée à des demandes validées mais pas encore livrée ; le stock disponible serait physique − réservé."
+  }
+]

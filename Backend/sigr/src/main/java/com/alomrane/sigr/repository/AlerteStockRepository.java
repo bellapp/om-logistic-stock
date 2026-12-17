@@ -13,5 +13,13 @@ public interface AlerteStockRepository extends JpaRepository<AlerteStock, Long>,
 
     boolean existsByProduitIdAndTypeAndTraiteeFalseAndIgnoreeFalse(Long produitId, AlerteType type);
 
+    //chat
+    long countByTypeAndTraiteeFalseAndIgnoreeFalse(AlerteType type);
+
+    List<AlerteStock> findTop10ByTraiteeFalseAndIgnoreeFalseOrderByDateCreationDesc();
+
     List<AlerteStock> findByProduitIdAndTraiteeFalseAndIgnoreeFalse(Long produitId);
+
+    long countByTraiteeFalseAndIgnoreeFalse();
+
 }

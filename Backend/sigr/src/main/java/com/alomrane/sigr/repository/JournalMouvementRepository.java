@@ -27,6 +27,9 @@ public interface JournalMouvementRepository extends JpaRepository<JournalMouveme
 
     Optional<JournalMouvement> findTopByOrderByDateMouvementDescIdDesc();
 
+    //chat
+    List<JournalMouvement> findTop5ByOrderByDateMouvementDescIdDesc();
+
     List<JournalMouvement> findAllByOrderByDateMouvementAscIdAsc();
 
     @Modifying

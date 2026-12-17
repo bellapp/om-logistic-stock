@@ -19,6 +19,7 @@ import {
   MessageSquare,
   UserCog,
   Bot,
+  Sparkles,
 } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 import { LogoutConfirmDialog } from './LogoutConfirmDialog';
@@ -34,6 +35,7 @@ const navigation = [
   { name: 'Rôles & permissions', href: '/dashboard/admin/roles', icon: Shield },
   { name: 'Structures', href: '/dashboard/admin/organization', icon: Building2 },
   { name: 'Support IT', href: '/dashboard/admin/support', icon: MessageSquare },
+  { name: 'Assistant IA', href: '/dashboard/assistant', icon: Sparkles },
 
 ];
 

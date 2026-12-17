@@ -225,7 +225,7 @@ export default function InventairePage() {
 
   const stats = useMemo(() => ({
     total:    produits.length,
-    rupture:  produits.filter(p => p.stockDisponible === 0).length,
+    rupture: produits.filter(p => p.stockDisponible <= 0).length,
     critique: produits.filter(p => p.stockDisponible > 0  && p.stockDisponible <= 5).length,
     faible:   produits.filter(p => p.stockDisponible > 5  && p.stockDisponible <= 10).length,
     normal:   produits.filter(p => p.stockDisponible > 10).length,

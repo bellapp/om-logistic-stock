@@ -21,5 +21,5 @@ public interface TicketSupportRepository extends JpaRepository<TicketSupport, Lo
     int updateReponseOnly(@Param("id") Long id, @Param("reponse") String reponse);
 
     //chat
-    long countByStatut(String statut);
+    long countByStatut(StatutTicket statut);
 }

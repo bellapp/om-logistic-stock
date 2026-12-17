@@ -122,7 +122,8 @@ export default function DashboardPage() {
 
   const kpiData = useMemo(() => {
     const totalArticles = products.length;
-    const articlesRupture = products.filter(p => p.quantiteTheorique <= p.minThreshold).length;
+  //const articlesRupture = products.filter(p => p.quantiteTheorique <= p.minThreshold).length;
+    const articlesRupture = products.filter(p => p.quantiteTheorique <= 0).length;
     const demandesValidees = demandes.filter(d => d.statut === 'VALIDEE').length;
     const valeurTotaleStock = products.reduce((sum, p) => sum + p.quantiteTheorique * p.avgPrice, 0);
     const alertesCritiques = alertes.filter(a => a.type === 'CRITIQUE').length;

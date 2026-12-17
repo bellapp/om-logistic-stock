@@ -1,6 +1,12 @@
 import axios from 'axios';
 import { toast } from 'sonner'; // ← ajouter cet import
 
+declare module 'axios' {
+  interface AxiosRequestConfig {
+    skipErrorToast?: boolean;
+  }
+}
+
 const apiClient = axios.create({
   baseURL: process.env.NEXT_PUBLIC_API_URL,
   headers: { 'Content-Type': 'application/json' },
@@ -26,7 +32,7 @@ apiClient.interceptors.response.use(
       localStorage.removeItem('token');
       localStorage.removeItem('user');
       window.location.href = '/login';
-    } else {
+    } else if (!error.config?.skipErrorToast) {
       const message =
         error.response?.data?.message ||
         error.response?.data?.error ||

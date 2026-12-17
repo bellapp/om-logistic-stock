@@ -22,6 +22,7 @@ import {
   ChevronDown,
   ChevronRight,
   Bell,
+  Sparkles,
 } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 import { demandeService } from '@/services/demande.service';
@@ -43,6 +44,7 @@ const chefNav = [
   { name: 'File de validation', href: '/dashboard/chef/validation', icon: ClipboardCheck, badge: true },
   { name: 'Demandes équipe', href: '/dashboard/chef/demandes', icon: Users },
   { name: 'Statistiques équipe', href: '/dashboard/chef/statistiques', icon: BarChart3 },
+  { name: 'Assistant IA', href: '/dashboard/assistant', icon: Sparkles },
   { name: 'Notifications', href: '/dashboard/chef/notifications', icon: Bell },
 ];
 

@@ -56,7 +56,7 @@ const menuCategories = [
     { name: 'Statistiques & Bilan', href: '/dashboard/responsable/statistiques', icon: BarChart3 },
   ]},
   { label: 'Système', items: [
-    { name: 'Assistant AI', href: '/dashboard/responsable/assistant', icon: Sparkles },
+    { name: 'Assistant IA', href: '/dashboard/assistant', icon: Sparkles },
     { name: 'Notifications', href: '/dashboard/responsable/notifications', icon: Bell },
     { name: 'Profil', href: '/dashboard/employe/profil', icon: User },
   ] },

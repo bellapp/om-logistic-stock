@@ -10,6 +10,7 @@ import { Button } from '@/components/ui/button';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
+
 const SIDEBAR_WIDTH = 288;
 
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
@@ -125,6 +126,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
           {sidebarOpen ? <ChevronLeft className="h-5 w-5" /> : <ChevronRight className="h-5 w-5" />}
         </Button>
       </div>
+      
     </div>
   );
 }

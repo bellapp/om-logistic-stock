@@ -17,6 +17,7 @@ import {
   User,
   LogOut,
   Bell,
+  Sparkles,
 } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 import { LogoutConfirmDialog } from './LogoutConfirmDialog';
@@ -29,6 +30,7 @@ const navigation = [
   { name: 'Suivi des Demandes', href: '/dashboard/employe/suivi', icon: ClipboardList },
   { name: 'Historique', href: '/dashboard/employe/historique', icon: History },
   { name: 'Mon Profil', href: '/dashboard/employe/profil', icon: User },
+  { name: 'Assistant IA', href: '/dashboard/assistant', icon: Sparkles },
   { name: 'Mes Notifications', href: '/dashboard/employe/notifications', icon: Bell },
 ];
 

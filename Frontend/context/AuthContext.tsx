@@ -40,7 +40,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const login = async (email: string, password: string): Promise<boolean> => {
     try {
       const data = await authService.login({ email, password });
-      Cookies.set('token', data.token, { expires: 7, secure: process.env.NODE_ENV === 'production', sameSite: 'strict' });
+      Cookies.set('token', data.token, {
+        expires: 7,
+        secure: typeof window !== 'undefined' && window.location.protocol === 'https:',
+        sameSite: 'strict',
+      });
       localStorage.setItem('token', data.token);
       const userData: User = {
         loginLdap: data.loginLdap,

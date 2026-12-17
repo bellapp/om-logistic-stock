@@ -1,5 +1,10 @@
 FROM node:20-alpine AS build
 WORKDIR /app
+# Variables lues par Next.js au moment du build 
+ARG NEXT_PUBLIC_API_URL
+ARG NEXT_PUBLIC_BASE_URL
+ENV NEXT_PUBLIC_API_URL=$NEXT_PUBLIC_API_URL
+ENV NEXT_PUBLIC_BASE_URL=$NEXT_PUBLIC_BASE_URL
 COPY package*.json ./
 RUN npm ci
 COPY . .

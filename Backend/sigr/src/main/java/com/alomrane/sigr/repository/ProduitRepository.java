@@ -1,3 +1,4 @@
+
 package com.alomrane.sigr.repository;
 
 import com.alomrane.sigr.model.Produit;
@@ -7,6 +8,8 @@ import org.springframework.data.jpa.repository.Query;
 
 import java.util.List;
 import java.util.Optional;
+
+import org.springframework.data.domain.Pageable;
 
 public interface ProduitRepository extends JpaRepository<Produit, Long>, JpaSpecificationExecutor<Produit> {
     List<Produit> findByDesignationContainingIgnoreCase(String search);
@@ -21,5 +24,8 @@ public interface ProduitRepository extends JpaRepository<Produit, Long>, JpaSpec
     //chat
     long count();
 
-}
+    /** Tous les articles avec leur ligne de stock (jointure externe : garde aussi ceux qui n'en ont pas). */
+    @Query("SELECT p FROM Produit p LEFT JOIN FETCH p.stockPhysique")
+    List<Produit> findAllWithStock();
 
+}
